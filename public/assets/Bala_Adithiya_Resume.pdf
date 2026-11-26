@@ -1,0 +1,61 @@
+================================================================================
+BALA ADITHIYA
+Computer Science Engineering Student
+Thanjavur, Tamil Nadu, India | +91 9787936185 | balaadithiya150805@gmail.com
+GitHub: https://github.com/balaadithiya150805-cyber
+LinkedIn: https://www.linkedin.com/in/bala-adithiya-7492823a2
+================================================================================
+
+SUMMARY
+Motivated Computer Science Engineering student passionate about Cloud Computing,
+Artificial Intelligence, Machine Learning and Full Stack Development. Experienced
+in developing real-world cloud applications using FastAPI, React, Python and AWS.
+Always eager to learn emerging technologies and solve real-world problems.
+
+EDUCATION
+Bachelor of Engineering in Computer Science Engineering
+Parisutham Institute of Technology and Science
+2023 - Present
+
+TECHNICAL SKILLS
+- Languages: Python, JavaScript, TypeScript, HTML, CSS
+- Frontend: React, Tailwind CSS, Vite
+- Backend: FastAPI, Node.js
+- Databases: MongoDB, PostgreSQL, MySQL
+- Cloud Platforms: Amazon Web Services (AWS) - EC2, S3, IAM, VPC, CloudWatch
+- Tools & Methodologies: Linux, Git, GitHub, REST API development, Machine Learning (XGBoost)
+
+PROJECTS
+
+1. Cloud Autopilot System
+   AI-powered cloud cost optimization platform.
+   - Designed predictive billing models using machine learning to project cloud usage fees.
+   - Built a cost monitoring dashboard to highlight idle instances and flag anomalies.
+   - Technologies: FastAPI, React, PostgreSQL, Python, AWS.
+
+2. PITS NAS
+   Private cloud storage system for campus deployment.
+   - Implemented role-based access controls and encrypted folder structures.
+   - Hosted file explorer services securely on custom Debian OS servers.
+   - Technologies: PHP Backend, Debian, MySQL, Encryption.
+
+3. FraudShield
+   Machine Learning Fraud Detection System.
+   - Trained XGBoost classifiers on transactional records to identify anomalies.
+   - Exposed scoring pipelines through high-performance FastAPI backends.
+   - Technologies: Python, XGBoost, FastAPI, React Dashboard.
+
+4. Fusion Notes
+   Smart Note Management System.
+   - Built MD-supported note layout with tag indexes and local browser caches.
+   - Technologies: React, TypeScript, Tailwind CSS, LocalStorage.
+
+5. DealDrop+
+   Hyperlocal E-commerce Platform.
+   - Developed localized shop connections leveraging browser geolocation services.
+   - Technologies: Vite, React, Tailwind CSS, Node.js, MongoDB.
+
+CERTIFICATIONS
+- Python Programming Certification
+- AWS Cloud Practitioner track (Ongoing)
+================================================================================

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://balaadithiya150805-cyber.github.io/sitemap.xml
