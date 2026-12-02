@@ -29,10 +29,12 @@ export function Education() {
     <section id="education" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none overflow-hidden bg-accent/[0.015] dark:bg-white/[0.015]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-20">
-          <h2 className="text-[10px] font-semibold tracking-[0.3em] text-secondary uppercase mb-3">Education</h2>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-accent dark:text-white tracking-tight">Academic Journey</h3>
-          <div className="section-divider mt-5" />
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <h2 className="text-[11px] font-mono font-medium tracking-[0.25em] text-secondary uppercase mb-3">Education</h2>
+          <h3 className="text-3xl md:text-4xl font-bold text-accent dark:text-white tracking-tight">
+            Academic <span className="font-display italic font-normal text-secondary-dark dark:text-secondary-light">Journey</span>
+          </h3>
+          <div className="section-divider mt-4" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">

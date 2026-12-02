@@ -16,7 +16,7 @@ export interface GitHubRepo {
   forks: number;
   language: string;
   url: string;
-  topics: string[];
+  updatedAt: string;
 }
 
 export interface GitHubStats {
@@ -25,70 +25,27 @@ export interface GitHubStats {
   languages: { [key: string]: number };
 }
 
+export interface ContributionDay {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
+export interface GitHubContributions {
+  totalLastYear: number;
+  days: ContributionDay[];
+}
+
 const USERNAME = 'balaadithiya150805-cyber';
-
-// Comprehensive mock data for offline/rate-limit fallback
-const MOCK_USER: GitHubUser = {
-  name: "Bala Adithiya",
-  bio: "Cloud Computing Enthusiast | Machine Learning Engineer | Full Stack Developer",
-  followers: 18,
-  public_repos: 12,
-  avatar_url: "https://avatars.githubusercontent.com/u/144670000?v=4",
-  html_url: `https://github.com/${USERNAME}`,
-};
-
-const MOCK_REPOS: GitHubRepo[] = [
-  {
-    name: "Cloud-Autopilot-System",
-    description: "AI-powered cloud cost optimization platform. Cost prediction, monitoring, and anomaly detection.",
-    stars: 24,
-    forks: 8,
-    language: "Python",
-    url: `https://github.com/${USERNAME}/Cloud-Autopilot-System`,
-    topics: ["fastapi", "react", "postgresql", "python", "aws", "cloud-cost-optimization", "machine-learning"]
-  },
-  {
-    name: "PITS-NAS",
-    description: "Private cloud storage system featuring Role-Based Authentication and Encrypted Storage on a Debian Server.",
-    stars: 15,
-    forks: 3,
-    language: "PHP",
-    url: `https://github.com/${USERNAME}/PITS-NAS`,
-    topics: ["php", "debian", "cloud-storage", "encryption", "nas"]
-  },
-  {
-    name: "FraudShield",
-    description: "Machine learning fraud detection system built using Python, XGBoost, and FastAPI with a prediction dashboard.",
-    stars: 18,
-    forks: 5,
-    language: "Python",
-    url: `https://github.com/${USERNAME}/FraudShield`,
-    topics: ["python", "xgboost", "fastapi", "machine-learning", "fraud-detection", "anomaly-detection"]
-  },
-  {
-    name: "Fusion-Notes",
-    description: "Smart note management application with rich markdown support, tags, search and auto-saving capabilities.",
-    stars: 12,
-    forks: 2,
-    language: "TypeScript",
-    url: `https://github.com/${USERNAME}/Fusion-Notes`,
-    topics: ["react", "typescript", "tailwind-css", "notes-app"]
-  },
-  {
-    name: "DealDrop-Plus",
-    description: "Hyperlocal e-commerce application targeting small vendors and deals with location-based discount sharing.",
-    stars: 14,
-    forks: 4,
-    language: "JavaScript",
-    url: `https://github.com/${USERNAME}/DealDrop-Plus`,
-    topics: ["react", "vite", "tailwind-css", "geolocation", "ecommerce"]
-  }
-];
+const CACHE_KEY = 'github_portfolio_cache_v2';
+const CACHE_TIME_KEY = 'github_portfolio_cache_time_v2';
+const CACHE_TTL_MS = 30 * 60 * 1000;
 
 export function useGitHub() {
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [stats, setStats] = useState<GitHubStats>({ totalStars: 0, totalForks: 0, languages: {} });
+  const [contributions, setContributions] = useState<GitHubContributions>({ totalLastYear: 0, days: [] });
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -97,72 +54,88 @@ export function useGitHub() {
       try {
         setLoading(true);
 
-        // Check localStorage Cache first to avoid hitting rate limits
-        const cachedData = localStorage.getItem('github_portfolio_cache');
-        const cachedTime = localStorage.getItem('github_portfolio_cache_time');
-        
-        // Cache valid for 3 hours
-        if (cachedData && cachedTime && Date.now() - parseInt(cachedTime) < 3 * 60 * 60 * 1000) {
+        const cachedData = localStorage.getItem(CACHE_KEY);
+        const cachedTime = localStorage.getItem(CACHE_TIME_KEY);
+
+        if (cachedData && cachedTime && Date.now() - parseInt(cachedTime, 10) < CACHE_TTL_MS) {
           const parsed = JSON.parse(cachedData);
           setUser(parsed.user);
           setRepos(parsed.repos);
           setStats(parsed.stats);
+          setContributions(parsed.contributions);
+          setError(null);
           setLoading(false);
           return;
         }
 
-        // Fetch User profile
-        const userRes = await fetch(`https://api.github.com/users/${USERNAME}`);
-        if (!userRes.ok) throw new Error('Failed to fetch user info');
-        const userData = await userRes.json();
+        const [userRes, reposRes, contribRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${USERNAME}`),
+          fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
+          fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`)
+        ]);
 
-        // Fetch repositories
-        const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`);
-        if (!reposRes.ok) throw new Error('Failed to fetch repositories');
+        if (!userRes.ok) throw new Error('Failed to fetch GitHub profile');
+        if (!reposRes.ok) throw new Error('Failed to fetch GitHub repositories');
+
+        const userData = await userRes.json();
         const reposData = await reposRes.json();
 
-        // Process data
+        let contribData: GitHubContributions = { totalLastYear: 0, days: [] };
+        if (contribRes.ok) {
+          const rawContrib = await contribRes.json();
+          const days: ContributionDay[] = Array.isArray(rawContrib.contributions)
+            ? rawContrib.contributions
+            : [];
+          const totalFromApi =
+            typeof rawContrib?.total?.lastYear === 'number'
+              ? rawContrib.total.lastYear
+              : days.reduce((sum, d) => sum + (d.count || 0), 0);
+          contribData = {
+            totalLastYear: totalFromApi,
+            days
+          };
+        }
+
         const formattedUser: GitHubUser = {
-          name: userData.name || MOCK_USER.name,
-          bio: userData.bio || MOCK_USER.bio,
-          followers: userData.followers,
-          public_repos: userData.public_repos,
-          avatar_url: userData.avatar_url || MOCK_USER.avatar_url,
-          html_url: userData.html_url || MOCK_USER.html_url,
+          name: userData.name || 'Bala Adithiya',
+          bio: userData.bio || '',
+          followers: typeof userData.followers === 'number' ? userData.followers : 0,
+          public_repos: typeof userData.public_repos === 'number' ? userData.public_repos : 0,
+          avatar_url: userData.avatar_url || '',
+          html_url: userData.html_url || `https://github.com/${USERNAME}`,
         };
 
-        // Standardize list of repos, filter fork repos to show original work, then map
-        const activeRepos = reposData
-          .filter((r: any) => !r.fork)
-          .map((r: any) => ({
-            name: r.name,
-            description: r.description || "No description provided.",
-            stars: r.stargazers_count,
-            forks: r.forks_count,
-            language: r.language || "TypeScript",
-            url: r.html_url,
-            topics: r.topics || [],
-          }));
-
-        // Merging user's core portfolio repos if they aren't on GitHub yet to make sure they display
-        MOCK_REPOS.forEach(mockRepo => {
-          if (!activeRepos.some((r: any) => r.name.toLowerCase() === mockRepo.name.toLowerCase())) {
-            activeRepos.push(mockRepo);
-          }
-        });
-
-        // Compute overall statistics
         let totalStars = 0;
         let totalForks = 0;
         const languages: { [key: string]: number } = {};
 
-        activeRepos.forEach((r: any) => {
-          totalStars += r.stars;
-          totalForks += r.forks;
-          if (r.language) {
-            languages[r.language] = (languages[r.language] || 0) + 1;
-          }
-        });
+        if (Array.isArray(reposData)) {
+          reposData.forEach((r: any) => {
+            totalStars += r.stargazers_count || 0;
+            totalForks += r.forks_count || 0;
+            if (!r.fork && r.language) {
+              languages[r.language] = (languages[r.language] || 0) + 1;
+            }
+          });
+        }
+
+        const originalRepos: GitHubRepo[] = Array.isArray(reposData)
+          ? reposData
+              .filter((r: any) => !r.fork)
+              .map((r: any) => ({
+                name: r.name,
+                description: r.description || 'Repository on GitHub',
+                stars: r.stargazers_count || 0,
+                forks: r.forks_count || 0,
+                language: r.language || 'Other',
+                url: r.html_url,
+                updatedAt: r.updated_at || ''
+              }))
+              .sort((a: GitHubRepo, b: GitHubRepo) => {
+                if (b.stars !== a.stars) return b.stars - a.stars;
+                return b.updatedAt.localeCompare(a.updatedAt);
+              })
+          : [];
 
         const computedStats: GitHubStats = {
           totalStars,
@@ -170,37 +143,24 @@ export function useGitHub() {
           languages,
         };
 
-        // Update states
         setUser(formattedUser);
-        setRepos(activeRepos.sort((a: any, b: any) => b.stars - a.stars)); // Sort by stars
+        setRepos(originalRepos);
         setStats(computedStats);
-
-        // Save to cache
-        const cachePayload = { user: formattedUser, repos: activeRepos, stats: computedStats };
-        localStorage.setItem('github_portfolio_cache', JSON.stringify(cachePayload));
-        localStorage.setItem('github_portfolio_cache_time', Date.now().toString());
-        
+        setContributions(contribData);
         setError(null);
+
+        localStorage.setItem(
+          CACHE_KEY,
+          JSON.stringify({
+            user: formattedUser,
+            repos: originalRepos,
+            stats: computedStats,
+            contributions: contribData
+          })
+        );
+        localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
       } catch (err: any) {
-        console.warn("GitHub API error, using Mock fallback data: ", err.message);
-        
-        // Fallback calculation for mock statistics
-        let totalStars = 0;
-        let totalForks = 0;
-        const languages: { [key: string]: number } = {};
-
-        MOCK_REPOS.forEach((r) => {
-          totalStars += r.stars;
-          totalForks += r.forks;
-          if (r.language) {
-            languages[r.language] = (languages[r.language] || 0) + 1;
-          }
-        });
-
-        setUser(MOCK_USER);
-        setRepos(MOCK_REPOS);
-        setStats({ totalStars, totalForks, languages });
-        setError(err.message || 'API rate limit exceeded');
+        setError(err.message || 'Unable to load live GitHub data right now.');
       } finally {
         setLoading(false);
       }
@@ -209,5 +169,5 @@ export function useGitHub() {
     fetchData();
   }, []);
 
-  return { user, repos, stats, loading, error };
+  return { user, repos, stats, contributions, loading, error };
 }

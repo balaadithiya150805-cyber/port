@@ -11,7 +11,6 @@ import { Timeline } from './components/sections/Timeline';
 import { Certifications } from './components/sections/Certifications';
 import { GithubStats } from './components/sections/GithubStats';
 import { Contact } from './components/sections/Contact';
-import { Particles } from './components/ui/Particles';
 import { ScrollProgress } from './components/ui/ScrollProgress';
 import { CommandPalette } from './components/ui/CommandPalette';
 
@@ -31,16 +30,10 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="site-shell relative min-h-screen text-accent dark:text-white/90 overflow-x-hidden font-sans antialiased transition-colors duration-500">
+      <div className="site-shell relative min-h-screen text-accent dark:text-zinc-100 overflow-x-hidden font-sans antialiased transition-colors duration-300">
         {/* Scroll Progress Indicator */}
         <ScrollProgress />
 
-        {/* Subtle Particle Network */}
-        <Particles />
-
-        {/* Subtle grain overlay for refined texture */}
-        <div className="grain-overlay" />
-        
         {/* Core Layout Navigation */}
         <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 

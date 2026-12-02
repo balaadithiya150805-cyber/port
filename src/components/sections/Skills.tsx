@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   FaPython, FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaAws,
   FaLinux, FaGitAlt, FaServer, FaCogs, FaCloud,
@@ -116,25 +116,29 @@ export function Skills() {
     : skillGroups.filter(g => g.category === activeCategory);
 
   return (
-    <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none">
+      <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-20">
-          <h2 className="text-[10px] font-semibold tracking-[0.3em] text-secondary uppercase mb-3">My Skillset</h2>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-accent dark:text-white tracking-tight">Core Competencies</h3>
-          <div className="section-divider mt-5" />
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <h2 className="text-[11px] font-mono font-medium tracking-[0.25em] text-secondary uppercase mb-3">
+            My Skillset
+          </h2>
+          <h3 className="text-3xl md:text-4xl font-bold text-accent dark:text-white tracking-tight">
+            Core <span className="font-display italic font-normal text-secondary-dark dark:text-secondary-light">Competencies</span>
+          </h3>
+          <div className="section-divider mt-4" />
         </div>
 
-        {/* Circular SVG Competency Charts */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-14 sm:mb-20 justify-center items-center">
+        {/* Circular SVG Competency Charts — subtle fade-in, clean border transition */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-12 sm:mb-16">
           {coreDomains.map((domain, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white dark:bg-[#13131f] p-3 sm:p-5 rounded-2xl border border-accent/[0.05] dark:border-white/[0.05] flex flex-col items-center justify-center hover:border-secondary/20 dark:hover:border-secondary/15 transition-all duration-300"
+              key={domain.label}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
+              className="bg-white dark:bg-zinc-900/75 p-4 sm:p-5 rounded-2xl border border-accent/[0.08] dark:border-zinc-800 hover:border-secondary/35 dark:hover:border-secondary/30 flex flex-col items-center justify-center transition-colors duration-200"
             >
               <CircularChart
                 percentage={domain.percentage}
@@ -146,15 +150,15 @@ export function Skills() {
         </div>
 
         {/* Category Switcher Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-14">
-          {categories.map((cat, idx) => (
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
+          {categories.map((cat) => (
             <button
-              key={idx}
+              key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`cursor-pointer px-4 md:px-5 py-2 text-xs md:text-sm font-semibold rounded-full border transition-all duration-300 ${
+              className={`cursor-pointer px-4 py-2 text-xs font-medium rounded-full border transition-colors duration-200 ${
                 activeCategory === cat
-                  ? 'bg-accent dark:bg-secondary border-accent dark:border-secondary text-white dark:text-accent font-bold'
-                  : 'bg-white dark:bg-white/[0.03] border-accent/[0.08] dark:border-white/[0.06] hover:border-secondary/30 text-accent/60 dark:text-white/60 hover:text-accent dark:hover:text-white'
+                  ? 'bg-accent dark:bg-secondary border-accent dark:border-secondary text-white dark:text-zinc-950 font-semibold'
+                  : 'bg-white dark:bg-zinc-900/60 border-accent/10 dark:border-zinc-800 hover:border-secondary/40 text-accent/65 dark:text-zinc-400 hover:text-accent dark:hover:text-zinc-100'
               }`}
             >
               {cat}
@@ -162,78 +166,63 @@ export function Skills() {
           ))}
         </div>
 
-        {/* Skills Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredGroups.map((group, groupIdx) => (
-              <motion.div
-                layout
-                key={group.category}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="w-full"
-              >
-                <Card
-                  tilt={false}
-                  className="p-6 md:p-8 h-full"
-                >
-                  <h4 className="text-base font-bold text-accent dark:text-white mb-6 border-b border-accent/[0.06] dark:border-white/[0.06] pb-3 flex items-center justify-between tracking-wide">
-                    <span>{group.category}</span>
-                  </h4>
+        {/* Skills Cards Grid — calm fade transitions without layout pop/bounce */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredGroups.map((group) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.25 }}
+              className="w-full"
+            >
+              <Card className="p-6 md:p-7 h-full">
+                <h4 className="text-sm font-semibold uppercase tracking-wider text-accent dark:text-zinc-100 mb-6 border-b border-accent/[0.06] dark:border-zinc-800 pb-3">
+                  {group.category}
+                </h4>
 
-                  <div className="space-y-5">
-                    {group.skills.map((skill, skillIdx) => (
-                      <div key={skillIdx} className="space-y-2">
-                        <div className="flex justify-between items-center text-sm">
-                          <span className="flex items-center gap-2.5 text-accent/70 dark:text-white/70 font-medium">
-                            <span className="text-lg flex items-center shrink-0">{skill.icon}</span>
-                            {skill.name}
-                          </span>
-                          <span className="text-accent/30 dark:text-white/30 font-mono text-xs">{skill.level}%</span>
-                        </div>
-
-                        {/* Progress Bar */}
-                        <div className="h-1.5 w-full bg-accent/[0.04] dark:bg-white/[0.04] rounded-full overflow-hidden relative">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1.2, ease: 'easeOut', delay: 0.1 }}
-                            className={`h-full rounded-full ${
-                              groupIdx % 2 === 0
-                                ? 'bg-gradient-to-r from-secondary to-secondary-light'
-                                : 'bg-gradient-to-r from-accent-light to-accent/60 dark:from-secondary-dark dark:to-secondary/50'
-                            }`}
-                          />
-                        </div>
+                <div className="space-y-4">
+                  {group.skills.map((skill) => (
+                    <div key={skill.name} className="space-y-1.5">
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="flex items-center gap-2.5 text-accent/80 dark:text-zinc-200 font-medium">
+                          <span className="text-base flex items-center shrink-0">{skill.icon}</span>
+                          {skill.name}
+                        </span>
+                        <span className="text-accent/45 dark:text-zinc-500 font-mono text-xs">{skill.level}%</span>
                       </div>
-                    ))}
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+
+                      <div className="h-1.5 w-full bg-accent/[0.05] dark:bg-zinc-800 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${skill.level}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.65, ease: 'easeOut' }}
+                          className="h-full rounded-full bg-secondary dark:bg-secondary/90"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
 
         {/* Complete Resume Tech Stack Matrix */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-16"
+          transition={{ duration: 0.4 }}
+          className="mt-12"
         >
-          <Card tilt={false} className="p-6 md:p-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-accent/[0.06] dark:border-white/[0.06] pb-3">
-              <h4 className="text-base font-bold text-accent dark:text-white tracking-wide">
+          <Card className="p-6 md:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-accent/[0.06] dark:border-zinc-800 pb-3">
+              <h4 className="text-base font-semibold text-accent dark:text-white tracking-tight">
                 Complete Technical Stack
               </h4>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-secondary font-semibold">
+              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-secondary font-medium">
                 Cloud · Backend · ML · DevOps
               </span>
             </div>
@@ -241,14 +230,14 @@ export function Skills() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {resumeTechMatrix.map((group) => (
                 <div key={group.title} className="space-y-2.5">
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-accent/60 dark:text-white/60">
+                  <h5 className="text-xs font-semibold uppercase tracking-wider text-accent/60 dark:text-zinc-400">
                     {group.title}
                   </h5>
                   <div className="flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="text-[11px] px-2.5 py-1 rounded-md bg-accent/[0.03] dark:bg-white/[0.04] border border-accent/[0.06] dark:border-white/[0.06] text-accent/75 dark:text-white/70 hover:border-secondary/40 hover:text-secondary transition-colors duration-200 font-medium"
+                        className="text-[11px] px-2.5 py-1 rounded-md bg-accent/[0.03] dark:bg-zinc-800/70 border border-accent/[0.06] dark:border-zinc-700/60 text-accent/75 dark:text-zinc-300 font-medium"
                       >
                         {item}
                       </span>

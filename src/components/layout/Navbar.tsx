@@ -58,7 +58,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
               BA
             </span>
             <span className="text-accent dark:text-white hover:text-secondary transition-colors duration-300 tracking-wide hidden sm:inline-block">
-              Bala <span className="text-secondary font-extrabold">Adithiya</span>
+              Bala <span className="font-display italic font-normal text-secondary-dark dark:text-secondary-light text-[1.12em]">Adithiya</span>
             </span>
           </Link>
 

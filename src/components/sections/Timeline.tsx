@@ -1,142 +1,133 @@
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaCode, FaTrophy, FaCalendarAlt, FaStar } from 'react-icons/fa';
 
 interface TimelineItem {
   id: number;
   year: string;
-  category: 'education' | 'project' | 'achievement';
+  category: 'Education' | 'Project' | 'Certification' | 'Recognition';
   title: string;
   subtitle: string;
   description: string;
-  icon: React.ReactNode;
 }
 
 export function Timeline() {
   const timelineData: TimelineItem[] = [
     {
       id: 1,
-      year: '2023 - Present',
-      category: 'education',
-      title: 'B.E Computer Science Engineering',
-      subtitle: 'Parisutham Institute of Technology & Science',
-      description: 'Entered college. Focused on core computer science tracks, data structures, algorithms, databases, and structured object architectures.',
-      icon: <FaGraduationCap />
+      year: '2023 – Present',
+      category: 'Education',
+      title: 'B.E. Computer Science and Engineering',
+      subtitle: 'Parisutham Institute of Technology and Science, Thanjavur',
+      description: 'Core coursework in programming, data structures and algorithms, databases, computer networks, operating systems, cloud computing, and machine learning.'
     },
     {
       id: 2,
       year: 'Mid 2024',
-      category: 'project',
-      title: 'Deploys PITS NAS Storage',
-      subtitle: 'Campus Private Storage Launch',
-      description: 'Engineered role-based secure storage system utilizing encrypted AES directories over Debian server cores for local college networking.',
-      icon: <FaCode />
+      category: 'Project',
+      title: 'PITS NAS — Private Student Archival System',
+      subtitle: 'Debian Linux · PHP · Storage Security',
+      description: 'Built a centralized academic archival platform with layered authentication, role-based access control, session protection, and storage quotas on Debian Linux.'
     },
     {
       id: 3,
       year: 'Late 2024',
-      category: 'project',
-      title: 'Launched FraudShield Classification Engine',
-      subtitle: 'AI Fraud Scoring Dashboard',
-      description: 'Trained XGBoost classifiers to flag credit anomalies and exposed prediction endpoints via lightweight, high-performance FastAPI backends.',
-      icon: <FaCode />
+      category: 'Project',
+      title: 'FraudShield — AI Fraud Detection System',
+      subtitle: 'Python · XGBoost · FastAPI · Streamlit',
+      description: 'Implemented preprocessing, cost-sensitive classification with XGBoost and Scikit-learn, and exposed real-time transaction scoring through a FastAPI backend.'
     },
     {
       id: 4,
-      year: '2026',
-      category: 'achievement',
-      title: 'Certified L1 Cloud Engineer (AWS)',
-      subtitle: 'Orion Shift IT Genius',
-      description: 'Earned the L1 Cloud Engineer certification, demonstrating knowledge of AWS cloud services, IAM, compute, storage, and security.',
-      icon: <FaStar />
+      year: 'Mid 2025',
+      category: 'Recognition',
+      title: 'Hackathon Finalist — AI Track',
+      subtitle: 'College Technical Symposium',
+      description: 'Selected as finalist for building and presenting a predictive analytics model targeting customer churn and operational insights.'
     },
     {
       id: 5,
-      year: 'Mid 2025',
-      category: 'achievement',
-      title: 'Hackathon Finalist - AI Track',
-      subtitle: 'College Technical Symposium Award',
-      description: 'Awarded finalist rank in local college tech-fest for presenting a predictive modeling solution targeting retail churn analytics.',
-      icon: <FaTrophy />
+      year: 'Late 2025',
+      category: 'Project',
+      title: 'Cloud Autopilot System — Cloud Cost Guardian',
+      subtitle: 'AWS · FastAPI · React · PostgreSQL',
+      description: 'Engineered a cloud cost visibility and monitoring dashboard incorporating anomaly detection and 7-day spending forecast models.'
     },
     {
       id: 6,
-      year: 'Late 2025',
-      category: 'project',
-      title: 'Completed Cloud Autopilot Platform',
-      subtitle: 'AI Cost Optimizer Dashboard',
-      description: 'Shipped a comprehensive dashboard consolidating cost logs, predicting future expenses, and flagging anomalous billing spikes.',
-      icon: <FaCode />
+      year: '2026',
+      category: 'Certification',
+      title: 'Certified L1 Cloud Engineer (AWS)',
+      subtitle: 'Orion Shift IT Genius, Thanjavur',
+      description: 'Completed hands-on cloud computing training and certification covering AWS core services, IAM, VPC networking, deployment, monitoring, and automation.'
     },
     {
       id: 7,
-      year: '2026 - Present',
-      category: 'project',
-      title: 'Shipped DealDrop+ & Fusion Notes',
-      subtitle: 'Senior Projects & Deployments',
-      description: 'Architecting e-commerce location pipelines for DealDrop+ and writing offline markdowns for Fusion Notes.',
-      icon: <FaCode />
+      year: '2026 – Present',
+      category: 'Project',
+      title: 'DealDrop+, Fusion Notes & Fix My City',
+      subtitle: 'Full-Stack Web Applications',
+      description: 'Developed hyperlocal e-commerce workflows, structured digital note management, and community civic issue reporting platforms.'
     }
   ];
 
   return (
-    <section id="timeline" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none overflow-hidden">
-      <div className="max-w-4xl mx-auto">
+    <section id="timeline" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none">
+      <div className="max-w-5xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-20">
-          <h2 className="text-[10px] font-semibold tracking-[0.3em] text-secondary uppercase mb-3">My Milestones</h2>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-accent dark:text-white tracking-tight">Timeline Roadmap</h3>
-          <div className="section-divider mt-5" />
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <h2 className="text-[11px] font-mono font-medium tracking-[0.25em] text-secondary uppercase mb-3">
+            Milestones
+          </h2>
+          <h3 className="text-3xl md:text-4xl font-bold text-accent dark:text-white tracking-tight">
+            Journey &amp; <span className="font-display italic font-normal text-secondary-dark dark:text-secondary-light">Timeline</span>
+          </h3>
+          <div className="section-divider mt-4" />
         </div>
 
-        {/* Vertical Timeline Tree */}
-        <div className="relative border-l border-accent/10 dark:border-white/[0.08] pl-5 sm:pl-6 md:pl-10 ml-3 sm:ml-4 md:ml-6 space-y-10 sm:space-y-14">
-          {timelineData.map((item, idx) => {
-            const categoryColors = {
-              education: 'border-secondary/30 text-secondary bg-secondary/8 dark:bg-secondary/10',
-              project: 'border-accent/20 text-accent/60 bg-accent/[0.04] dark:border-white/15 dark:text-white/60 dark:bg-white/[0.05]',
-              achievement: 'border-secondary/40 text-secondary-dark bg-secondary/10 dark:text-secondary-light dark:bg-secondary/10'
-            };
+        {/* Clean Editorial Timeline */}
+        <div className="relative space-y-6">
+          {/* Vertical hairline on desktop & mobile */}
+          <div className="hidden md:block absolute left-[188px] top-3 bottom-3 w-px bg-accent/10 dark:bg-zinc-800" />
+          <div className="md:hidden absolute left-3 top-3 bottom-3 w-px bg-accent/10 dark:bg-zinc-800" />
 
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="relative group"
-              >
-                <div className={`absolute -left-[35px] sm:-left-[39px] md:-left-[55px] top-1 w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center text-xs md:text-sm z-10 transition-transform duration-300 group-hover:scale-110 ${categoryColors[item.category]}`}>
-                  {item.icon}
-                </div>
+          {timelineData.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
+              className="relative grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start pl-8 md:pl-0"
+            >
+              {/* Left Date & Category Column */}
+              <div className="md:col-span-3 md:text-right md:pr-8 pt-0.5">
+                <span className="block font-mono text-xs font-semibold text-secondary-dark dark:text-secondary-light">
+                  {item.year}
+                </span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-accent/45 dark:text-zinc-500 mt-1">
+                  {item.category}
+                </span>
+              </div>
 
-                {/* Card Container */}
-                <div className="glass-panel p-6 rounded-2xl border border-accent/[0.05] dark:border-white/[0.06] bg-white/80 dark:bg-[#13131f]/90 hover:border-secondary/20 dark:hover:border-secondary/15 transition-all duration-300 relative overflow-hidden">
-                  
-                  {/* Header Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-secondary/8 dark:bg-secondary/10 border border-secondary/15 px-2.5 py-1 rounded-md max-w-fit">
-                      <FaCalendarAlt className="text-[10px]" />
-                      {item.year}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-accent/30 dark:text-white/25 font-semibold sm:text-right">
-                      {item.category}
-                    </span>
-                  </div>
+              {/* Timeline Node */}
+              <div className="hidden md:block absolute left-[184px] top-2 w-2.5 h-2.5 rounded-full bg-white dark:bg-zinc-950 border-2 border-secondary" />
+              <div className="md:hidden absolute left-[8px] top-2 w-2.5 h-2.5 rounded-full bg-white dark:bg-zinc-950 border-2 border-secondary" />
 
-                  <h4 className="text-lg md:text-xl font-bold text-accent dark:text-white group-hover:text-secondary transition-colors duration-300 tracking-tight">
+              {/* Right Content Card */}
+              <div className="md:col-span-9">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/75 border border-accent/[0.08] dark:border-zinc-800 hover:border-secondary/35 dark:hover:border-secondary/30 transition-colors duration-200">
+                  <h4 className="text-base sm:text-lg font-bold text-accent dark:text-white tracking-tight">
                     {item.title}
                   </h4>
-                  <p className="text-xs md:text-sm text-accent/40 dark:text-white/40 font-medium mt-1 mb-3">
+                  <p className="text-xs font-medium text-accent/55 dark:text-zinc-400 mt-1 mb-3">
                     {item.subtitle}
                   </p>
-                  <p className="text-xs md:text-sm text-accent/50 dark:text-white/50 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-accent/65 dark:text-zinc-400 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

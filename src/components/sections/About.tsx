@@ -47,10 +47,12 @@ export function About() {
     <section id="about" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 select-none">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-20">
-          <h2 className="text-[10px] font-semibold tracking-[0.3em] text-secondary uppercase mb-3">About Me</h2>
-          <h3 className="text-3xl md:text-4xl font-extrabold text-accent dark:text-white tracking-tight">Who I Am</h3>
-          <div className="section-divider mt-5" />
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
+          <h2 className="text-[11px] font-mono font-medium tracking-[0.25em] text-secondary uppercase mb-3">About Me</h2>
+          <h3 className="text-3xl md:text-4xl font-bold text-accent dark:text-white tracking-tight">
+            Who <span className="font-display italic font-normal text-secondary-dark dark:text-secondary-light">I Am</span>
+          </h3>
+          <div className="section-divider mt-4" />
         </div>
 
         <motion.div
@@ -108,17 +110,16 @@ export function About() {
             {focusAreas.map((area, idx) => (
               <motion.div key={idx} variants={itemVariants}>
                 <Card
-                  tilt={false}
-                  className="flex gap-4 p-5 items-start group hover:translate-x-1 transition-transform duration-300"
+                  className="flex gap-4 p-5 items-start group"
                 >
-                  <div className="p-3.5 rounded-xl bg-secondary/8 dark:bg-secondary/10 border border-secondary/10 shrink-0 group-hover:scale-105 transition-transform duration-300">
+                  <div className="p-3 rounded-xl bg-secondary/10 border border-secondary/15 shrink-0">
                     {area.icon}
                   </div>
                   <div className="flex flex-col">
-                    <h5 className="text-base font-bold text-accent dark:text-white group-hover:text-secondary transition-colors duration-300">
+                    <h5 className="text-base font-bold text-accent dark:text-white group-hover:text-secondary transition-colors duration-200">
                       {area.title}
                     </h5>
-                    <p className="text-xs text-accent/45 dark:text-white/45 leading-relaxed mt-1.5">
+                    <p className="text-xs text-accent/60 dark:text-zinc-400 leading-relaxed mt-1.5">
                       {area.description}
                     </p>
                   </div>

@@ -11,72 +11,58 @@ interface CircularChartProps {
 export function CircularChart({
   percentage,
   label,
-  size = 110,
-  strokeWidth = 7,
+  size = 104,
+  strokeWidth = 6,
   color = 'gold'
 }: CircularChartProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
-  const gradientId = `circ-gradient-${color}-${label.replace(/\s+/g, '-').toLowerCase()}`;
-
-  const colors = {
-    gold: {
-      from: '#c8a97e',
-      to: '#a88b5e',
-    },
-    dark: {
-      from: '#3d3d5c',
-      to: '#1a1a2e',
-    }
-  };
+  const strokeColor = color === 'gold' ? '#b08d57' : '#52525b';
 
   return (
-    <div className="flex flex-col items-center justify-center p-3">
+    <div className="flex flex-col items-center justify-center py-2">
       <div className="relative" style={{ width: size, height: size }}>
         <svg className="transform -rotate-90" width={size} height={size}>
-          <defs>
-            <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={colors[color].from} />
-              <stop offset="100%" stopColor={colors[color].to} />
-            </linearGradient>
-          </defs>
-
-          {/* Background circle */}
+          {/* Background track */}
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            className="stroke-accent/[0.06] dark:stroke-white/[0.06]"
+            className="stroke-accent/[0.07] dark:stroke-zinc-800"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
 
-          {/* Foreground progress circle */}
+          {/* Progress arc */}
           <motion.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke={`url(#${gradientId})`}
+            stroke={strokeColor}
             strokeWidth={strokeWidth}
             fill="transparent"
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             whileInView={{ strokeDashoffset }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 1.5, ease: 'easeOut', delay: 0.1 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
             strokeLinecap="round"
           />
         </svg>
 
-        {/* Percentage label in the center */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xl font-bold text-accent dark:text-white leading-none">{percentage}%</span>
+        {/* Center percentage */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-lg font-semibold font-mono text-accent dark:text-zinc-100 leading-none">
+            {percentage}%
+          </span>
         </div>
       </div>
 
-      <span className="mt-3 text-xs font-semibold text-accent/60 dark:text-white/60 tracking-wide">{label}</span>
+      <span className="mt-3 text-xs font-medium text-accent/70 dark:text-zinc-300 tracking-wide text-center">
+        {label}
+      </span>
     </div>
   );
 }
